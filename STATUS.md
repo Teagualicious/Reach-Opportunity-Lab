@@ -14,6 +14,10 @@ main
 
 PR #24 carries the offline hardening discovered during post-merge browser validation.
 
+## Proposal awaiting owner approval (2026-12-12)
+
+A ground-up reimagining is proposed in `docs/superpowers/specs/2026-12-12-opportunity-lab-reimagined-design.md`: a weekly call sheet built from the seller's own local-only book over real public business data, Charlotte first, then North Carolina, then nationwide. It keeps Account Whitespace and Retention first. Nothing in it is decided or built. If approved, it supersedes the "Next up" list below and retires the offline single-file build, the three-workspace shell and the Ohio data, each through a decision-log entry.
+
 ## Product direction
 
 The product hierarchy is:
@@ -148,6 +152,11 @@ Detailed evidence is in `docs/VALIDATION.md`.
 
 ## Noticed
 
+- 2026-12-12 audit: the repository is public and deploys to public GitHub Pages, so no real business, contact or account data can ship from it; a real-data build needs a private data path.
+- 2026-12-12 audit: the online basemap is the public OpenStreetMap raster tile server (`src/map/OpportunityMap.tsx`), with no error handling when tiles fail.
+- 2026-12-12 audit: build scripts send the project name in the `User-Agent` of outbound requests (`scripts/build-ohio-market.mjs`, `scripts/build-zcta-fixture.mjs`, `scripts/build-offline-map-context.mjs`).
+- 2026-12-12 audit: Escape does not close modals, three CSS tokens are referenced but undefined (`--slate-400`, `--slate-600`, `--slate-800`), and most UI type is below 12px.
+- 2026-12-12 audit: `CURRENT_HANDOFF.md` still says "After PR #24 is merged" and points at a branch that no longer exists.
 - Opportunity scores, account entities, dollar ranges, scenario outputs, and contacts remain synthetic demo logic.
 - Contact links use reserved values but still open the configured mail/phone application; synthetic labels must remain visible.
 - New Business handoff destination is not configured.
